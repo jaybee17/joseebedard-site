@@ -11,11 +11,12 @@ const BEACON = `<!-- Cloudflare Web Analytics --><script defer src="https://stat
 import { POSTS as POSTS_A } from "./posts-1.mjs";
 import { POSTS as POSTS_B } from "./posts-2.mjs";
 import { POSTS as POSTS_C } from "./posts-3.mjs";
+import { POSTS as POSTS_D } from "./posts-4.mjs";
 import { execSync } from "child_process";
 
 // A post goes live on its date (Toronto time). Later ones are not built yet.
 const TODAY = process.env.BLOG_TODAY || new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
-const ALL_POSTS = [...POSTS_A, ...POSTS_B, ...POSTS_C];
+const ALL_POSTS = [...POSTS_A, ...POSTS_B, ...POSTS_C, ...POSTS_D];
 const POSTS = ALL_POSTS.filter((p) => p.date <= TODAY);
 
 
